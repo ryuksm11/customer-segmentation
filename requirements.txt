@@ -1,0 +1,28 @@
+# Core stack — pinned for reproducibility.
+# Requires Python 3.11 (see .python-version) — numpy==1.26.4 does not
+# support Python 3.13.
+# After your first successful install, run `pip freeze > requirements.lock`
+# to capture exact transitive versions.
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+scipy==1.14.1
+statsmodels==0.14.4
+matplotlib==3.9.2
+seaborn==0.13.2
+PyYAML==6.0.2
+tabulate==0.9.0  # DataFrame.to_markdown() for reports/findings.md tables
+
+# Optional — only needed if you use the FAMD encoding path (config: encoding=famd)
+prince>=0.13.0
+
+# Tooling
+pytest==8.3.3
+ruff==0.6.9
+
+# Note: gap statistic has no sklearn implementation — implement it in
+# src/clustering.py rather than adding a dependency.
+#
+# Note: Hopkins statistic is also implemented directly in src/clustering.py
+# rather than via pyclustertend, which caps pandas<2.0 and hasn't released
+# since — incompatible with the pandas==2.2.3 pin above.

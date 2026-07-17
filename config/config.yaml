@@ -1,0 +1,38 @@
+# Central config — every statistical and pipeline choice lives here.
+# No seeds, thresholds, or paths hard-coded in src/.
+
+seed:
+  random_state: 42
+
+paths:
+  raw: data/raw/marketing_campaign.csv   # tab-separated
+  processed: data/processed/
+  figures: reports/figures/
+  findings: reports/findings.md
+
+cleaning:
+  max_plausible_age: 100        # remove implied ages above this
+  income_outlier_cap: 600000    # cap/remove incomes above this; justify in log
+  income_missing: impute_median # impute_median | drop
+  drop_constant_cols: [Z_CostContact, Z_Revenue]
+
+features:
+  log_monetary: true            # log1p on spend/income before scaling
+  scaler: robust                # robust | standard
+  encoding: scaled_pca          # scaled_pca | famd
+  # Response columns held out of clustering, re-joined only in validation:
+  holdout_cols: [AcceptedCmp1, AcceptedCmp2, AcceptedCmp3, AcceptedCmp4, AcceptedCmp5, Response, Complain]
+
+clustering:
+  k_range: [2, 10]              # inclusive search range for k
+  use_pca: auto                 # auto | true | false
+  pca_variance_target: 0.90
+  kmeans_n_init: 25
+  cross_check: [agglomerative]  # add gmm if desired
+  n_bootstrap: 100
+  stability_threshold: 0.75     # >=0.75 stable, 0.6-0.75 doubtful, <0.6 dissolved
+
+validation:
+  alpha: 0.05
+  multiple_testing: holm        # holm | bonferroni
+  min_expected_count: 5         # below this, fall back to Fisher's exact

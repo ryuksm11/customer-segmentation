@@ -1,0 +1,34 @@
+# Data — not committed (see README for acquisition)
+data/raw/
+data/processed/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cseg/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Model artifacts (none persisted yet, but never commit if that changes)
+*.pkl
+*.joblib
+*.pt
+*.h5
+
+# Reports output (keep the dir, ignore generated artifacts)
+reports/figures/*
+!reports/figures/.gitkeep
+
+# Reproducibility lockfile is optional to commit; uncomment to ignore
+# requirements.lock
+
+# Claude Code local/session state (not shared project config)
+.claude/*.lock
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
